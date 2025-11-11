@@ -1,7 +1,7 @@
 <template>
   <div id="product-form">
     <button class="back-button" @click="$router.push('/dashboard')">← Volver</button>
-    <h1>+ Nuevo Producto</h1>
+    <h1>Registro de un Nuevo Producto</h1>
 
     <form @submit.prevent="guardarProducto">
       <div class="form-group">
@@ -62,7 +62,6 @@ export default {
   },
   methods: {
     guardarProducto() {
-      // Aquí puedes insertar el producto en la tabla `productos` vía API o localStorage
       console.log('Producto registrado:', this.producto);
       alert('Producto guardado correctamente');
       this.$router.push('/dashboard');
@@ -101,8 +100,7 @@ h1 {
   display: block;
   margin-bottom: 8px;
   font-weight: bold;
-  text-transform: uppercase;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .input {

@@ -1,9 +1,30 @@
+<script setup>
+import { ref } from 'vue'
+
+import HeaderBar from './components/HeaderLoader.vue'
+import FooterLoader from './components/FooterLoader.vue'
+
+const sidebarOpen = ref(true)
+
+function handleClose() {
+  console.log('Cerrar clickeado')
+}
+</script>
 <template>
-  <nav>
-    <router-link to="/">Home</router-link> |
-    <router-link to="/about">About</router-link>
-  </nav>
-  <router-view/>
+  <div id="app" class="flex h-screen bg-gray-100 font-sans">
+    <SidebarLayout :class="{ 'translate-x-0': sidebarOpen, '-translate-x-full': !sidebarOpen }" />
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+
+      <HeaderBar @close="handleClose" />
+
+      <main class="flex-1 overflow-auto p-6">
+        <router-view />
+      </main>
+      <br>
+      <FooterLoader />
+    </div>
+  </div>
 </template>
 
 <style>
@@ -11,7 +32,6 @@
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: center;
   color: #2c3e50;
 }
 

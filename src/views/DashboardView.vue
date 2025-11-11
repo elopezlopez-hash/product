@@ -1,50 +1,19 @@
 <template>
   <div id="dashboard">
     <aside id="sidebar">
+      <header><H3><CEnter>Módulo</CEnter></H3></header>
       <h1>Productos</h1>
       <ul>
         <li><router-link to="/dashboard">Productos</router-link></li>
-        <li><router-link to="/producto-nuevo">Registrar</router-link></li>
-        <li><router-link to="/UpdateProductoView">Actualizar</router-link></li>
-        <li><router-link to="/consultar-productos">Consultar</router-link></li>
-        <li><router-link to="/eliminar-productos">Eliminar</router-link></li>
+        <li><router-link to="/dashboard/registrar">Registrar</router-link></li>
+        <li><router-link to="/dashboard/actualizar">Actualizar</router-link></li>
+        <li><router-link to="/dashboard/consultar">Consultar</router-link></li>
+        <li><router-link to="/dashboard/eliminar">Eliminar</router-link></li>
       </ul>
-      <h1>Inventario</h1>
-      <ul>
-        <li><router-link to="/inventario">Inventario General</router-link></li>
-        <li><router-link to="/stock-bajo">Stock Bajos</router-link></li>
-        <li><router-link to="/actualizar-inventario">Actualizar Inventario</router-link></li>
-        <li><router-link to="/movimientos">Movimientos en Inventario</router-link></li>
-        <li><router-link to="/historial">Historial</router-link></li>
-      </ul>
-    </aside>
+   </aside>
 
     <main id="main">
-      <h1>Productos</h1>
-      <button @click="$router.push('/producto-nuevo')" class="register-button">
-        + Registrar producto
-      </button>
-
-      <input type="text" placeholder="Buscar..." class="search-bar" />
-
-      <table class="product-table">
-        <thead>
-          <tr>
-            <th>Nombre</th>
-            <th>Precio</th>
-            <th>Stock</th>
-            <th>Categoría</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="n in 4" :key="n">
-            <td>Product Name</td>
-            <td>$50</td>
-            <td>150 in stock</td>
-            <td>Category</td>
-          </tr>
-        </tbody>
-      </table>
+      <router-view /> 
     </main>
   </div>
 </template>
@@ -54,7 +23,6 @@ export default {
   name: 'DashboardView'
 };
 </script>
-
 <style scoped>
 #dashboard {
   display: grid;

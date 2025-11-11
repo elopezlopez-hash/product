@@ -7,12 +7,12 @@
       <form @submit.prevent="handleLogin">
         <div class="input-group">
           <span class="icon">📧</span>
-          <input type="email" v-model="email" placeholder="Email" required />
+          <input type="email" v-model="email" placeholder="Correo " required />
         </div>
 
         <div class="input-group">
           <span class="icon">🔒</span>
-          <input type="password" v-model="password" placeholder="Password" required />
+          <input type="password" v-model="password" placeholder="Contraseña" required />
         </div>
 
         <button type="submit" class="login-btn">Login</button>
@@ -49,12 +49,10 @@ export default {
     if (this.email === 'emalo@correo.com' && this.password === '123456') {
       this.$router.push('/dashboard'); 
     } else {
-      this.error = 'Credenciales incorrectas';
+      this.error = 'Información incorrecta';
     }
   }
 }
-
-
 };
 </script>
 
